@@ -1,0 +1,382 @@
+# DESAFIOS
+
+'''
+DESAFIO 90
+
+Faça um programa que leia o nome e a média de um aluno, guardando tbm a situação em um dicionário.
+No final, mostre o conteúdo da estrutura na tela.
+
+EX:
+NOME DO ALUNO É...
+MÉDIA FOI...
+FULANA ESTA APROVADA/REPROVADA
+'''
+
+
+'''dicionario = dict()
+
+nome = str(input('Nome do aluno: '))
+dicionario['nome'] = nome
+
+media = float(input('Digite a Média: '))
+dicionario['media'] = media
+
+
+if media > 6:
+    dicionario['situacao'] = 'APROVADO'
+
+else:
+    dicionario['situacao'] = 'REPROVADO'
+
+
+print(dicionario)
+print(dicionario['situacao'])'''
+
+
+
+# Estrutura para input em dicionário:
+# dicionario['chave'] = valor
+
+
+
+'''
+DESAFIO 91
+
+Crie um programa onde 4 jogadores joguem um dado e tenham resultados aleatórios.
+Guarde esses resultados em um dicionário.
+No final, coloque esse dicionário em ordem, sabendo que o vencedor é o que tirou o maior número no dado.
+
+EX:
+JOGADOR 1 TIROU ...
+JOGADOR 2 TIROU ...
+
+RANKING DOS JOGADORES:
+
+1º LUGAR: JOGADOR ...
+'''
+
+
+'''import random
+from time import sleep
+from operator import itemgetter
+
+jogadores = dict()
+
+for j in range(1, 5):
+    jogadores[f'jogador{j}'] = random.randint(1,6)
+
+print(jogadores)
+
+
+# Ranking
+
+ranking = dict()
+
+ranking = sorted(jogadores.items(),key=itemgetter(1), reverse=True )        #reverse = true para ordem ficar decrescente
+
+print(ranking)
+
+# Ranking Sorted
+
+for lugar, valor in enumerate(ranking):
+    print (f'{lugar+1}º lugar: {valor[0]} com {valor[1]} pontos')
+    sleep(1)
+
+
+# valor [0] é o jogador
+# valor [1] são os pontos'''
+
+
+
+
+'''
+DESAFIO 92
+
+Crie um programa que leia o nome, ano de nascimento e carteira de trabalho e cadastre-os (com idade) em um dicionário.
+Se por acaso a CTPS foi diferente de ZERO, O dicionário receberá também o ano de contratação e o salário.
+Calcule e acrescente, além da idade, com quantos anos a pessoa vai se aposentar.
+
+Se a CTPS for 0 significa que não tem. Aí n precisa calcular a posentadoria etc.
+considerar 35 anos de carteira para aposentadoria
+
+'''
+
+'''
+dicionario = dict()
+
+nome = str(input('Nome do cidadão: '))
+dicionario['nome'] = nome
+
+ano_nascimento = int(input('Ano de Nascimento: '))
+dicionario['ano'] = ano_nascimento
+
+carteira = int(input('Carteira de trabalho: '))
+dicionario['ctps'] = carteira
+
+
+if carteira != 0:
+    ano_contratacao = int(input('Ano da contratação: '))
+    salario = float(input('Salário: '))
+
+    dicionario['ano_contratacao'] = ano_contratacao
+    dicionario['salario'] = salario
+
+else:
+    print('Não possui carteira de trabalho!')
+
+
+idade = 2026 - ano_nascimento
+
+idade_contratacao = ano_contratacao - ano_nascimento
+
+tempo_trabalhado = 2026 - ano_contratacao
+
+idade_aposentadoria = idade_contratacao + 35
+
+print(dicionario)
+
+print(f'{nome} irá se aposentar com {idade_aposentadoria} anos!')'''
+
+
+
+
+
+'''
+DESAFIO 93
+
+Crie um programa que gerencie o aproveitamento de um atleta. O Programa vai ler o nome do jogador e quantas partidas ele jogou.
+Depois, vai ler a quantidade de pontos feitos em cada partida. No final, tudo isso será guardado em um dicionário,
+incluindo o total de pontos feitos durante o campeonato.
+
+EX:
+QUANTAS PARTIDAS FULANA JOGOU? 5
+QUANTOS PONTOS NA PARTIDA 0? ...
+
+MOSTRE OS GOLS POR PARTIDA E A SOMA TOTAL
+
+'''
+
+
+'''
+lista_pontos = list()
+total_pontos = 0
+
+dicionario = dict()
+
+nome = str(input('Nome do Jogador: '))
+dicionario['nome'] = nome
+
+partidas = int(input('Quantas partidas jogou: '))
+dicionario['partidas'] = partidas
+
+for i in range(partidas):
+    pontos = int(input(f'Quantos pontos na partida {i}? '))
+    total_pontos += pontos             #somo os pontos de cada partida
+    lista_pontos.append(pontos)   # apendo os pontos das partidas em uma lista
+
+dicionario['pontos'] = lista_pontos
+
+dicionario['aproveitamento'] = total_pontos
+
+print(dicionario)
+'''
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''
+DESAFIO 94
+
+Crie um programa que leia   nome,  sexo  e  idade de várias pessoas,  guardando os dados de cada um em um dicionário
+e todos os dicionários em uma lista. No final, mostre:
+
+A) Quantas pessoas foram cadastradas
+B) A Média de idade do grupo
+C) Uma lista com todas as mulheres
+D) uma lista com todas as pessoas com idade acima da média
+
+
+'''
+
+
+'''pessoas= dict()
+lista_pessoas = list()
+
+
+
+while True:
+    nome = str(input('Digite seu nome: '))
+    pessoas['nome'] = nome
+
+    idade = int(input('Digite sua idade: '))
+    pessoas['idade']= idade
+
+    sexo = str(input('Digite seu sexo (M/F): '))
+    pessoas['sexo'] = sexo
+
+
+
+    lista_pessoas.append(pessoas.copy())
+
+
+
+    continuar = str(input('Deseja continuar? (S/N): ')).strip().upper()
+
+    if continuar == 'N':
+        break
+
+print(f'Cadastros: {lista_pessoas}')
+print(f'Foram cadastradas {len(lista_pessoas)} pessoas')           # a lista guarda todos os dicionários com os dados, o comprimento da lista é a quantidade de itens
+
+
+
+
+# Calculando a média das idades:
+
+
+
+# somar todas as idades cadastradas
+# dividir a soma pela quantidade de pessoas
+
+
+soma_idades = 0
+
+for pessoa in lista_pessoas:
+    soma_idades += pessoa['idade']
+
+
+media = soma_idades / len(lista_pessoas)
+
+
+
+print(f'A média das idades é igual a {media: .2f} anos')
+
+
+
+# Lista de Mulheres
+
+lista_mulheres = list()
+
+for pessoa in lista_pessoas:
+
+    if pessoas['sexo'].upper() == 'F':
+        lista_mulheres.append(pessoa)
+
+
+print(f'Existem {len(lista_mulheres)} mulheres cadastradas.')
+
+
+
+# Lista de pessoas com idade acima da média
+
+
+velhos = list()
+
+for pessoa in lista_pessoas:
+
+    if pessoa['idade'] > media:
+        velhos.append(pessoa)
+
+
+print(f'As pessoas com idades maiores de que a média são {velhos}')
+'''
+
+
+
+
+
+
+
+
+
+
+'''
+DESAFIO 95
+
+Aprimore o desafio 93, para que ele funcione com vários jogadores, incluindo um sistema de visualização de detalhes
+do aproveitamente de cada jogador.
+
+EX
+mostrar dados de qual jogador? 5 - erro, n exitse essa jogadore, tente novamente.
+999 PARA PARAR - VOLTE SEMPRE
+'''
+
+
+lista_pontos = list()
+total_pontos_jogador = 0
+
+dicionario = dict()
+
+lista_jogadores = list()
+
+
+while True:
+
+    lista_pontos = list()           #Cada jogador começa com sua lista de pontos vazia
+    total_pontos_jogador = 0        #Cada jogador começa com 0 pontos no total
+
+    nome = str(input('Nome do Jogador: '))
+    dicionario['nome'] = nome
+
+    partidas = int(input('Quantas partidas jogou: '))
+    dicionario['partidas'] = partidas
+
+
+
+
+
+# Dados de cada jogador
+
+
+    for i in range(partidas):
+        pontos_partida = int(input(f'Quantos pontos na partida {i}? '))
+        total_pontos_jogador += pontos_partida             #somo os pontos de cada partida
+        lista_pontos.append(pontos_partida)   # apendo os pontos das partidas em uma lista
+
+    dicionario['pontos'] = lista_pontos
+
+    dicionario['aproveitamento'] = total_pontos_jogador
+
+
+
+
+# Salvando as informações de todos os jodagores
+
+
+
+    lista_jogadores.append(dicionario.copy())
+
+
+
+
+    #Deseja continuar?
+
+    continuar = str(input('deseja continuar? Digite S para continuar e 999 para parar: '))
+
+    if continuar == '999':
+        break
+
+
+
+# Dados de um jogador da lista
+
+print(lista_jogadores)
+
+mostrar = int(input('Qual jogador deseja mostrar? '))
+
+if mostrar >= len(lista_jogadores):
+    print('Erro. Esse jogador não existe na lista :/ ')
+
+else:
+    print(lista_jogadores[mostrar])
